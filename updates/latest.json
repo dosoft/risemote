@@ -1,7 +1,7 @@
 {
-  "version": "2.0.1",
-  "notes": "### Fixed\r\n\r\n- Removed the gray border around the tray movement popup.\r\n- Settings, Bluetooth scan, and the preset editor share one taskbar button with the main window and block interaction with it while open.\r\n- Esc now closes Settings and the preset editor.\r\n- The preset editor opens with the name field focused.\r\n- Diagnostics opens File Explorer with the exported report or latest log selected. Settings displays export and log-folder errors.",
+  "version": "2.0.2",
+  "notes": "### Added\r\n\r\n- A dialog offers to install a pending update the next time the main window opens.\r\n- The tray update item shows the target version.",
   "installer": "https://dosoft.github.io/risemote/updates/RiseMote-win-Setup.exe",
-  "sha256": "71253adda5195d9f105e0b7ac42bbe256bfe3de83ff23382813a3c88affceea0",
-  "size": 4390371
+  "sha256": "2d62f8f46a23f3220a1e348a0ed174587d83e134c74c0d198ac4c8e7fd7f7fa0",
+  "size": 4394481
 }
