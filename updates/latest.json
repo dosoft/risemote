@@ -1,7 +1,7 @@
 {
-  "version": "2.0.2",
-  "notes": "### Added\r\n\r\n- A dialog offers to install a pending update the next time the main window opens.\r\n- The tray update item shows the target version.",
+  "version": "2.0.3",
+  "notes": "### Changed\r\n\r\n- Reduced background CPU usage while RiseMote is idle.\r\n- Reduced repeated work and memory use during Bluetooth searches.",
   "installer": "https://dosoft.github.io/risemote/updates/RiseMote-win-Setup.exe",
-  "sha256": "2d62f8f46a23f3220a1e348a0ed174587d83e134c74c0d198ac4c8e7fd7f7fa0",
-  "size": 4394481
+  "sha256": "35e01ac608f6293fac1469f8bcb90815c084e32851c4982f1affbab3c3cc3f25",
+  "size": 4396679
 }
