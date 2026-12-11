@@ -1,7 +1,7 @@
 {
-  "version": "2.0.4",
-  "notes": "### Added\r\n\r\n- RiseMote performs the required Bluetooth pairing automatically when connecting to a desk. If automatic pairing fails, the app explains how to pair the desk in Windows Settings.\r\n\r\n### Fixed\r\n\r\n- Transient Windows Bluetooth pairing and connection failures are retried automatically.\r\n- Auto-connect no longer starts while Find desk is open.\r\n- Find desk shows Bluetooth availability and scan errors.\r\n- Desks saved by earlier versions are recognized and reconnected correctly.\r\n- Changing the minimum or maximum height while connected no longer corrupts height decoding and movement.\r\n- Height fields accept a decimal point in Windows locales that normally use a comma.",
+  "version": "2.0.5",
+  "notes": "### Fixed\r\n\r\n- Tooltips from the hidden main window no longer appear over the movement popup.",
   "installer": "https://dosoft.github.io/risemote/updates/RiseMote-win-Setup.exe",
-  "sha256": "1512c351c53c8b446e9ebfbd446a77e91fe6040092827462715fdeebddcbfb1f",
-  "size": 4429917
+  "sha256": "61cc93514da12b97b2b33bb41d0c02adc8cb8dd05ae78aa5f4f3b3c6a46ceef0",
+  "size": 4433895
 }
