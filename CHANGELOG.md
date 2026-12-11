@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.0.5] - 2026-12-11
+
+### Fixed
+
+- Tooltips from the hidden main window no longer appear over the movement popup.
+
 ## [2.0.4] - 2026-12-11
 
 ### Added
