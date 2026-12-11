@@ -1,120 +1,174 @@
 # Changelog
 
-All notable user-facing changes are documented here.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
 ## [Unreleased]
+
+## [2.0.4] - 2026-12-11
+
+### Added
+
+- RiseMote performs the required Bluetooth pairing automatically when connecting to a desk. If automatic pairing fails, the app explains how to pair the desk in Windows Settings.
+
+### Fixed
+
+- Transient Windows Bluetooth pairing and connection failures are retried automatically.
+- Auto-connect no longer starts while Find desk is open.
+- Find desk shows Bluetooth availability and scan errors.
+- Desks saved by earlier versions are recognized and reconnected correctly.
+- Changing the minimum or maximum height while connected no longer corrupts height decoding and movement.
+- Height fields accept a decimal point in Windows locales that normally use a comma.
+
+## [2.0.3] - 2026-12-08
+
+### Changed
+
+- Reduced background CPU usage while RiseMote is idle.
+- Reduced repeated work and memory use during Bluetooth searches.
+
+## [2.0.2] - 2026-12-08
+
+### Added
+
+- A dialog offers to install a pending update the next time the main window opens.
+- The tray update item shows the target version.
+
+## [2.0.1] - 2026-12-07
+
+### Fixed
+
+- Removed the gray border around the tray movement popup.
+- Settings, Bluetooth scan, and the preset editor share one taskbar button with the main window and block interaction with it while open.
+- Esc now closes Settings and the preset editor.
+- The preset editor opens with the name field focused.
+- Diagnostics opens File Explorer with the exported report or latest log selected. Settings displays export and log-folder errors.
+
+## [1.2.5] - 2026-12-07
+
+### Changed
+
+- RiseMote 2.0 uses a new installer that the 1.2.x updater cannot run directly. Version 1.2.5 lets you upgrade from within the app while keeping your settings, presets, shortcuts, and selected desk.
+
+## [2.0.0] - 2026-12-06
+
+### Changed
+
+- Cut idle memory use by about 45% and reduced the installer from 33 MB to 4.4 MB.
+- The new installer supports in-app updates for 2.x.
+
+### Fixed
+
+- Upgrades from 1.2.4 or earlier repair the Windows startup entry and remove obsolete Start menu and uninstall entries.
+
+### Upgrade notes
+
+- On 1.2.x, update to 1.2.5 first or run `RiseMote-win-Setup.exe` directly. Both paths preserve settings and presets.
 
 ## [1.2.4] - 2026-11-06
 
 ### Fixed
 
-- The Settings and Bluetooth device windows can now be moved by dragging their title bars; previously only the main window could be moved.
+- Settings and Bluetooth device windows can now be moved by dragging their title bars.
 
 ## [1.2.3] - 2026-11-02
 
 ### Fixed
 
-- Turning auto-start on in the settings now also re-enables the entry when Windows startup apps had it switched off, so RiseMote starts with Windows again.
+- Enabling **Start with Windows** in RiseMote restores the startup entry if it was disabled in Windows.
 
 ## [1.2.2] - 2026-10-22
 
 ### Fixed
 
-- Connecting to the desk is now fast: RiseMote no longer spends about 30 seconds enumerating Bluetooth devices before opening the desk, so a start that used to take half a minute connects in about a second.
-- Reconnecting to the desk no longer stops after a fixed number of attempts: RiseMote keeps trying for up to ten minutes and records in the log when it gives up.
-- A desk that Windows reports as unreachable no longer makes a reconnect attempt spend its whole timeout on repeated GATT queries.
-- Disconnecting no longer waits on a dead link: turning height notifications off and the final stop command give up after a couple of seconds, so the desk cannot keep the window or the Stop button waiting.
+- Connecting to the desk now takes about one second instead of 30 seconds.
+- RiseMote retries lost desk connections for up to ten minutes.
+- Reconnect attempts time out sooner when Windows reports the desk is unreachable.
+- A lost Bluetooth connection no longer causes long delays when disconnecting or pressing **Stop**.
 
 ## [1.2.1] - 2026-09-27
 
 ### Fixed
 
-- The notification window position is now correct.
+- Corrected the position of the notification window.
 
 ## [1.2.0] - 2026-09-26
 
 ### Changed
 
-- The user interface was rebuilt on Avalonia with the same Fluent/WinUI look. The application now uses about 60% less memory, starts roughly twice as fast, and the installer download is about three times smaller (NativeAOT build).
+- Cut memory use by about 60%, roughly halved startup time, and reduced the installer download to about one-third of its previous size.
 
 ## [1.1.2] - 2026-08-27
 
 ### Fixed
 
-- Adding a new preset no longer suggests an out-of-range height (6500 mm) when the desk is not connected; it now uses the configured minimum height.
-- A failed desk movement no longer blocks subsequent movements: the previous exception is no longer rethrown when starting a new move or pressing Stop.
-- The tray movement popup now closes when the main window is restored from the taskbar during a move, instead of leaving two progress indicators on screen.
-- Settings validation now reports a clear error instead of crashing when a preset name is missing (for example, after editing `settings.json` by hand).
-- The preset height validation error now identifies the offending property, making it easier to find broken entries in `settings.json`.
+- New presets default to the configured minimum height when the desk is disconnected.
+- A failed move no longer blocks later moves or the **Stop** command.
+- The tray movement popup closes when you restore the main window during a move.
+- Settings reports missing preset names and identifies invalid preset height fields.
 
 ### Changed
 
-- Updated the website icon to match the v1.1.1 application icon, and added proper `favicon.ico`, sized PNG favicons, and an Apple touch icon. The header logo is now served from a 10 KB file instead of a 1.1 MB source asset.
+- Updated the website icon to match the app and reduced the logo download size.
 
 ## [1.1.1] - 2026-08-27
 
 ### Changed
 
-- Update checks started from the tray now report an up-to-date version through a tray notification; when an update is available, the tray command changes to **Update** and opens the update dialog.
-- Updated the application icon across the executable, taskbar, tray, and in-app logos.
+- Checking for updates from the tray shows a notification if the app is up to date. If an update is available, the tray menu offers **Update**.
+- Updated the app icon throughout Windows and RiseMote.
 
 ## [1.1.0] - 2026-08-26
 
 ### Added
 
-- Added a **Check for updates** command to the system tray menu.
-- Added Stream Deck setup instructions and a sample desk-control layout to the documentation and website.
+- Added **Check for updates** to the tray menu.
+- Added Stream Deck setup instructions and a sample desk-control layout.
 
 ### Changed
 
-- The Bluetooth device window now shows the active connection, supports disconnecting it, and keeps scanning for other devices.
-- Bluetooth devices likely to be compatible desks are highlighted, and device details are arranged in consistent columns.
-- The Bluetooth window is wider, closes with Escape, and uses theme-aware secondary text colors.
-- Tray menus and movement notifications now update immediately when the application language changes.
+- The Bluetooth window shows the connected desk and lets you disconnect while scanning.
+- The Bluetooth window is wider, aligns device details in columns, highlights likely compatible desks, and closes with Esc.
+- Tray menus and movement notifications switch languages immediately.
 
 ### Fixed
 
-- Starting RiseMote minimized no longer briefly flashes the main window while creating the tray icon.
-- The selected desk stays selected while the Bluetooth device list is updating.
-- Reconnecting to a previously paired desk is faster when Windows already has its Bluetooth services cached.
+- The main window no longer flashes when RiseMote starts minimized.
+- The Bluetooth device list keeps its selection while refreshing.
+- RiseMote reconnects faster to previously paired desks when Windows has cached their Bluetooth services.
 
 ## [1.0.3] - 2026-08-25
 
 ### Fixed
 
-- The tray icon is now initialized reliably when RiseMote starts minimized.
+- Fixed a missing tray icon when RiseMote starts minimized.
 
 ## [1.0.2] - 2026-08-25
 
 ### Changed
 
-- The update dialog now clearly explains that restarting installs the downloaded update.
+- The update dialog explains that restarting installs the downloaded update.
 
 ### Fixed
 
-- The tray icon now appears immediately when RiseMote starts minimized, while the desk connection is still being restored.
+- When RiseMote starts minimized, the tray icon appears immediately while the desk reconnects.
 
 ## [1.0.1] - 2026-08-25
 
 ### Changed
 
-- Error messages now appear as temporary notifications at the bottom of the main window.
+- Errors appear as temporary notifications at the bottom of the main window.
 
 ### Fixed
 
-- Launching RiseMote while it is already running in the system tray now opens the existing window.
+- Launching RiseMote again restores the window if the app is already running in the tray.
 
 ## [1.0.0] - 2026-08-25
 
 ### Added
 
-- Bluetooth LE discovery, connection, and automatic reconnection for IKEA IDÅSEN and compatible LINAK DPG desks.
-- Live desk height, press-and-hold movement controls, target-height movement, and an immediate Stop command.
-- Saved height profiles with optional global keyboard shortcuts.
+- Bluetooth discovery, connection, and automatic reconnection for IKEA IDÅSEN and compatible LINAK DPG desks.
+- Live desk height, press-and-hold controls, target-height movement, and an immediate **Stop** command.
+- Height presets with optional global shortcuts.
 - Configurable minimum and maximum desk heights.
-- English and Russian user interfaces with light, dark, and system themes.
-- System tray controls, connection status, movement progress, and a connection notification when starting minimized.
+- English and Russian interfaces with light, dark, and system themes.
+- Tray controls, connection status, movement progress, and a connection notification when starting minimized.
 - Separate options for minimizing to the tray, closing to the tray, and starting with Windows.
-- Automatic update checks and installation through a per-user installer that does not require administrator rights.
+- In-app updates and per-user installation without administrator rights.

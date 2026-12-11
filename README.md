@@ -29,7 +29,7 @@ RiseMote works with IKEA IDÅSEN desks and compatible LINAK DPG controllers. Com
 ## Installation
 
 1. Open the [latest release](https://github.com/dosoft/risemote/releases/latest).
-2. Download `risemote-win-Setup.exe`.
+2. Download `RiseMote-win-Setup.exe`.
 3. Run the installer. Administrator rights and a separate .NET installation are not required.
 
 The installer is not digitally signed, so Windows may display a SmartScreen warning. The files published on the release page are the official RiseMote builds.
@@ -40,7 +40,7 @@ The installer is not digitally signed, so Windows may display a SmartScreen warn
 2. Open RiseMote and select **Find desk**.
 3. Choose a compatible desk from the list.
 
-The selected desk is remembered for later connections. If Windows requests pairing, complete it in Windows Settings first.
+The selected desk is remembered for later connections. RiseMote normally performs the required Bluetooth pairing automatically. If automatic pairing fails, pair the desk in Windows Settings and try again.
 
 ## Stream Deck
 
